@@ -1,0 +1,25 @@
+---
+import site from '../site.config.js';
+import { isRtl, UNITS } from '../data/content.js';
+import { cssVars } from '../theme.js';
+const { lang, title, description, path = '' } = Astro.props;
+const url = l => (l === site.languages[0] ? '/' : `/${l}/`) + path;
+const abs = u => (site.domain ? new URL(u, site.domain).href : u);
+---
+<!doctype html>
+<html lang={lang} dir={isRtl(lang) ? 'rtl' : 'ltr'} style={`${cssVars};--n:${UNITS.length};--poster:url(${site.images.building})`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={site.theme.bg} />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} />
+    {site.domain && <meta property="og:image" content={abs('/img/share.jpg')} />}
+    {site.domain && <link rel="canonical" href={abs(url(lang))} />}
+    {site.domain && path !== '404' && site.languages.map(l => <link rel="alternate" hreflang={l} href={abs(url(l))} />)}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body><slot /></body>
+</html>

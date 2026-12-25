@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import site from '../site.config.js';
+import { ABOUT, T } from '../data/content.js';
+import { channels } from '../contact.js';
+export const getStaticPaths = () => site.languages.map((l, i) => ({ params: { lang: i ? l : undefined }, props: { l } }));
+const { l } = Astro.props, list = channels(l);
+---
+<Page lang={l} title={`${ABOUT.title[l]} | ${site.brand.name[l]}`} description={ABOUT.paragraphs[l][0]} path="about/">
+  <section class="hero"><img src={site.images.building} alt="" /><h1>{ABOUT.title[l]}</h1></section>
+  {ABOUT.paragraphs[l].map(p => <p class="lead">{p}</p>)}
+  {list.length > 0 && <section class="sec" id="contact"><h2>{T[l].reach}</h2><div class="reach">{list.map(c => <a href={c.href} target="_blank" rel="noopener">{c.label}</a>)}</div></section>}
+</Page>

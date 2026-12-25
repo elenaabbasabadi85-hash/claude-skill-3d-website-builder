@@ -1,0 +1,7 @@
+---
+import Page from '../layouts/Page.astro';
+import site from '../site.config.js';
+import { T } from '../data/content.js';
+const l = site.languages[0];
+---
+<Page lang={l} title={`404 | ${site.brand.name[l]}`} description={T[l].lost} path="404"><h1 style="padding-top:18vh">{T[l].lost}</h1><div class="reach"><a href="/">{T[l].home}</a></div></Page>

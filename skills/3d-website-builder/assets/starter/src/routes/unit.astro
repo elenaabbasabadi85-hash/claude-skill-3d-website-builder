@@ -1,0 +1,14 @@
+---
+import Page from '../layouts/Page.astro';
+import site from '../site.config.js';
+import { UNITS, T, num } from '../data/content.js';
+import { main } from '../contact.js';
+export const getStaticPaths = () => site.languages.flatMap((l, i) => UNITS.map((u, f) => ({ params: { lang: i ? l : undefined, slug: u.slug }, props: { l, u, f } })));
+const { l, u, f } = Astro.props, t = T[l], pre = l === site.languages[0] ? '/' : `/${l}/`, order = main(l);
+---
+<Page lang={l} title={`${u.name[l]} | ${site.brand.name[l]}`} description={u.intro[l]} path={`units/${u.slug}/`}>
+  <section class="hero"><img src={u.img} alt="" /><p class="where">{t.floor} {num(f + 1, l)}</p><h1>{u.name[l]}</h1><p class="lead">{u.intro[l]}</p></section>
+  {u.services.map(s => <section class="svc"><h2>{s.name[l]}</h2><div><p>{s.text[l]}</p><ul>{s.points[l].map(x => <li>{x}</li>)}</ul></div></section>)}
+  {!site.concept && order && <div class="reach"><a href={order.href} target="_blank" rel="noopener">{t.ask}</a></div>}
+  <ol class="floors" reversed aria-label={t.list}>{UNITS.map((x, i) => ({ x, i })).reverse().map(({ x, i }) => <li><a href={`${pre}units/${x.slug}/`} aria-current={i === f ? 'page' : undefined}><b>{num(i + 1, l)}</b>{x.name[l]}</a></li>)}</ol>
+</Page>

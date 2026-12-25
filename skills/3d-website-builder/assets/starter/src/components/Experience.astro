@@ -1,0 +1,23 @@
+---
+/* The full-screen journey. All motion lives in scripts/scene.js, all interface logic in scripts/main.js. */
+import '../styles/experience.css';
+import Mark from './Mark.astro';
+import site from '../site.config.js';
+import { T, STORY, ABOUT, UNITS } from '../data/content.js';
+import { main } from '../contact.js';
+const { lang } = Astro.props;
+const t = T[lang], c = STORY[lang], z = site.languages.find(l => l !== lang), pre = lang === site.languages[0] ? '/' : `/${lang}/`, order = main(lang);
+---
+<div id="track"></div>
+<main id="stage">
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <header class="top"><Mark label={site.brand.name[lang]} /><div class="acts">{order && <a class="order" id="order" href={order.href} target="_blank" rel="noopener">{site.cta[lang]}</a>}{z && <button class="lang" id="lang" lang={z}>{T[z].other}</button>}</div></header>
+ <div id="dim"></div><h1 class="cap" id="c0">{c[0]}</h1><p class="cap" id="c1">{c[1]}</p><p class="cap" id="c2">{c[2]}</p>
+ <p class="hint" id="hint" data-t="hint">{t.hint}</p>
+ <nav id="signs"></nav><p id="pick" data-t="pick">{t.pick}</p>
+ <div class="low"><button id="jump"></button>{site.concept && <span class="note" data-t="concept">{t.concept}</span>}<a data-about data-fa={ABOUT.link.fa} data-en={ABOUT.link.en} href={pre + 'about/'}>{ABOUT.link[lang]}</a></div><div id="bar"></div>
+ <section id="room" role="dialog" aria-modal="true" aria-labelledby="unitName"><div id="pic"></div><div id="panel"></div><div class="nav"><button id="back" data-t="back">{t.back}</button><button id="up" data-t="up">{t.up}</button><button id="down" data-t="down">{t.down}</button></div></section>
+ <div id="load"><Mark /></div>
+</main>
+<noscript><style set:html={'#load,#track{display:none}'}></style><nav class="plain-links">{UNITS.map(u => <a href={`${pre}units/${u.slug}/`}>{u.name[lang]}</a>)}</nav></noscript>
+<script>import '../scripts/main.js';</script>

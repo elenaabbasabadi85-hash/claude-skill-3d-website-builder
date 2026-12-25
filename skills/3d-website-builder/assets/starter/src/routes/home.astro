@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Experience from '../components/Experience.astro';
+import site from '../site.config.js';
+export const getStaticPaths = () => site.languages.map((l, i) => ({ params: { lang: i ? l : undefined }, props: { l } }));
+const { l } = Astro.props;
+---
+<Base lang={l} title={site.title[l]} description={site.description[l]}><Experience lang={l} /></Base>

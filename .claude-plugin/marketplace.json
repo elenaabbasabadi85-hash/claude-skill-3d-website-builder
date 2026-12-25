@@ -1,0 +1,16 @@
+{
+  "name": "elena-3d-skills",
+  "owner": {
+    "name": "Elena Abbasabadi"
+  },
+  "metadata": {
+    "description": "Claude skills for 3D websites"
+  },
+  "plugins": [
+    {
+      "name": "3d-website-builder",
+      "source": "./",
+      "description": "Design and build complete cinematic 3D websites with Claude: brief, story, Three.js scene, pages, quality checks, launch."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "3d-website-builder",
+  "version": "1.0.0",
+  "description": "Design and build complete cinematic 3D websites with Claude: brief, story, Three.js scene, pages, quality checks, launch.",
+  "author": {
+    "name": "Elena Abbasabadi",
+    "url": "https://github.com/elenaabbasabadi85-hash"
+  },
+  "homepage": "https://github.com/elenaabbasabadi85-hash/claude-skill-3d-website-builder",
+  "license": "MIT",
+  "keywords": [
+    "3d",
+    "website",
+    "threejs",
+    "webgl",
+    "astro",
+    "landing-page",
+    "portfolio",
+    "scroll-animation",
+    "rtl",
+    "persian"
+  ]
+}

@@ -1,0 +1,5 @@
+---
+import site from '../site.config.js';
+const { href, label } = Astro.props, Tag = href ? 'a' : 'span';
+---
+<Tag class="mark" href={href} aria-label={label}>{site.brand.logo && <img src={site.brand.logo} alt="" />}<span>{site.brand.wordmark}</span></Tag>

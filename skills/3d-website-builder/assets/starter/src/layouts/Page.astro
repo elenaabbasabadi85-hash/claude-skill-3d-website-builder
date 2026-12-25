@@ -1,0 +1,17 @@
+---
+/* Ordinary readable pages: departments, about, 404. */
+import Base from './Base.astro';
+import Mark from '../components/Mark.astro';
+import site from '../site.config.js';
+import { T, ABOUT, UNITS } from '../data/content.js';
+import { main } from '../contact.js';
+import '../styles/experience.css';
+import '../styles/page.css';
+const { lang, title, description, path } = Astro.props;
+const t = T[lang], at = l => (l === site.languages[0] ? '/' : `/${l}/`), z = site.languages.find(l => l !== lang), order = main(lang);
+---
+<Base lang={lang} title={title} description={description} path={path}>
+  <header class="bar"><Mark href={at(lang)} label={t.home} /><div class="acts">{order && <a class="order" href={order.href} target="_blank" rel="noopener">{site.cta[lang]}</a>}{z && <a class="lang" lang={z} href={at(z) + (path === '404' ? '' : path)}>{T[z].other}</a>}</div></header>
+  <main class="page"><slot /></main>
+  <footer class="foot"><nav aria-label={t.list}>{UNITS.map(u => <a href={`${at(lang)}units/${u.slug}/`}>{u.name[lang]}</a>)}<a href={at(lang) + 'about/'}>{ABOUT.link[lang]}</a></nav>{site.concept && <p>{t.concept}</p>}</footer>
+</Base>
